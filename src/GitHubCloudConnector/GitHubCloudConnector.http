@@ -1,0 +1,36 @@
+### GitHub Cloud Connector - Test Endpoints
+@baseUrl = https://localhost:7150
+@owner = Abhisheks0n1
+@repo = Hrms-Frontend
+
+### 1. Get Repositories (User)
+GET {{baseUrl}}/api/github/repos/{{owner}}
+
+### 2. Get Repositories (Organization) - change isOrganization=true
+GET {{baseUrl}}/api/github/repos/microsoft?isOrganization=true
+
+### 3. List Issues
+GET {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/issues
+
+### 4. Create Issue
+POST {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/issues
+Content-Type: application/json
+
+{
+  "title": "Test Issue from Connector",
+  "body": "This issue was created via the .NET GitHub Cloud Connector assignment."
+}
+
+### 5. Get Commits
+GET {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/commits
+
+### 6. BONUS - Create Pull Request (replace head/base with real branches)
+POST {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/pulls
+Content-Type: application/json
+
+{
+  "title": "Test PR from Connector",
+  "head": "feature-test",
+  "base": "main",
+  "body": "PR created via .NET GitHub Cloud Connector"
+}
